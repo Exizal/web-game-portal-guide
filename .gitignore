@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# logs
+*.log
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# editor and tool folders
+.vscode/
+.idea/
+*.swp
+*.suo
+.claude/
+
+# dependencies and build output
+node_modules/
+runs/

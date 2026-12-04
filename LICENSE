@@ -1,0 +1,23 @@
+This repository uses two licenses.
+
+1. DOCUMENTATION (everything except the code listed below): CC BY 4.0
+   Creative Commons Attribution 4.0 International
+   Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+   Summary: you may copy, share and adapt the text for any purpose, even
+   commercially, if you give credit (name "web-game-portal-guide", link to the
+   repository, say if you changed it).
+
+   Applies to: README.md, CONTRIBUTING.md, docs/, checklists/, .github/.
+
+2. CODE: MIT License
+   Full text: see the file LICENSE-CODE.
+
+   Applies to: tools/ and examples/ (including the sample game in
+   examples/sample-dist/).
+
+Trademarks: Poki, CrazyGames, GameDistribution, Yandex Games and itch.io are
+names of their respective owners. This project is not affiliated with or
+endorsed by any of them. Quotes and links to their public documentation remain
+the property of their owners.
+
+Copyright (c) 2026 Exizal
