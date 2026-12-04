@@ -1,0 +1,30 @@
+name: checker
+
+on:
+  push:
+    paths:
+      - 'packages/**'
+      - 'examples/sample-dist/**'
+      - '.github/workflows/checker.yml'
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'examples/sample-dist/**'
+      - '.github/workflows/checker.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+        working-directory: packages/web-portal-check

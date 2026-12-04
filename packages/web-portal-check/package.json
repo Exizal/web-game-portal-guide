@@ -1,0 +1,28 @@
+{
+  "name": "web-portal-check",
+  "version": "0.1.0",
+  "description": "Check a built HTML5 game before you submit it to Poki, CrazyGames, GameDistribution, Yandex Games or itch.io. No dependencies.",
+  "bin": {
+    "web-portal-check": "bin/web-portal-check.mjs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Exizal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Exizal/web-game-portal-guide.git",
+    "directory": "packages/web-portal-check"
+  },
+  "homepage": "https://github.com/Exizal/web-game-portal-guide#readme",
+  "bugs": {
+    "url": "https://github.com/Exizal/web-game-portal-guide/issues"
+  },
+  "keywords": ["html5", "html5-games", "web-games", "game-portal", "poki", "crazygames", "gamedistribution", "yandex-games", "itch.io", "release-check", "linter", "cli"],
+  "files": ["bin", "src", "README.md", "LICENSE", "CHANGELOG.md"]
+}

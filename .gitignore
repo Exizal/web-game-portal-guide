@@ -25,3 +25,7 @@ ehthumbs.db
 # dependencies and build output
 node_modules/
 runs/
+
+# npm
+*.tgz
+.npmrc

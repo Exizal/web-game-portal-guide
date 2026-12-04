@@ -1,6 +1,8 @@
 # Release checker
 
-A single-file script that inspects a **built** HTML5 game folder and reports things portal reviewers and portal tooling commonly complain about.
+The checker is published on npm as **[`web-portal-check`](../../packages/web-portal-check/README.md)**. The code lives in `packages/web-portal-check/`. `tools/release-check/check.mjs` is a small wrapper that runs the same code, so older commands keep working.
+
+A script that inspects a **built** HTML5 game folder and reports things portal reviewers and portal tooling commonly complain about.
 
 - No npm packages. Needs **Node 18 or newer**.
 - Reads files only. It does not run your game, open a browser, or touch the network.
@@ -9,16 +11,24 @@ A single-file script that inspects a **built** HTML5 game folder and reports thi
 ## Usage
 
 ```
+npx web-portal-check path/to/dist --portal poki
+```
+
+From a clone of this repo (nothing to install) the old command still works:
+
+```
 node tools/release-check/check.mjs --dist path/to/dist --portal poki
 ```
 
 | Option | Meaning |
 |---|---|
-| `--dist DIR` | The built game folder (required). `index.html` must be at its root. |
+| `DIR` or `--dist DIR` | The built game folder (required). `index.html` must be at its root. |
 | `--portal NAME` | `web` (default), `poki`, `crazygames`, `gamedistribution`, `yandex` or `itch`. Changes the allowed SDK host and the limits. |
 | `--max-initial-mb N` | Warn when the whole build is bigger than N MB (default 10). This is a guideline of mine, not a portal rule. |
 | `--forbid a,b,c` | Extra words that must not appear in your code (case-insensitive). |
 | `--json` | Print machine-readable output. |
+
+Also: `--help`, `--version`.
 
 Exit code: `0` no FAIL, `1` at least one FAIL, `2` bad arguments. WARNs do not fail the run. So you can use it in a release script or CI.
 
@@ -58,7 +68,7 @@ node tools/release-check/check.mjs --dist examples/sample-dist --portal web
 
 ## Adding your own checks
 
-The script is one file of plain JavaScript. Each check is one `check(name, passed, detailIfFailed, level)` line in `run()`. Copy a line and change it.
+The checks are in one file of plain JavaScript, `packages/web-portal-check/src/check.mjs`. Each check is one `check(name, passed, detailIfFailed, level)` line in `run()`. Copy a line and change it.
 
 ## License
 
