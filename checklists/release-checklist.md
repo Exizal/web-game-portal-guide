@@ -25,7 +25,7 @@ Rules change. Verify against the portal's docs for anything marked (doc).
 - [ ] First load is fast on a slow connection
 - [ ] `viewport` meta, `viewport-fit=cover`, `user-select: none`
 - [ ] `localStorage` wrapped in try/catch
-- [ ] `node tools/release-check/check.mjs --dist <dist> --portal <portal>` has 0 FAIL, and I read the WARNs
+- [ ] `npx web-portal-check <dist> --portal <portal>` has 0 FAIL, and I read the WARNs
 
 ## SDK and ads
 - [ ] SDK init has a timeout, the game runs if it fails or is blocked

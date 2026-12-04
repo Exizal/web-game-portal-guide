@@ -35,7 +35,8 @@ If something is out of date or wrong, please open an issue. See [CONTRIBUTING.md
 | [docs/07 Release checklist](docs/07-release-process.md) | The order of work before you press "submit" |
 | [docs/08 Building with AI agents](docs/08-building-with-ai-agents.md) | What worked, what did not, how to verify |
 | [checklists/release-checklist.md](checklists/release-checklist.md) | One printable, copyable checklist |
-| [tools/release-check](tools/release-check/README.md) | A script that checks your built game folder |
+| [tools/release-check](tools/release-check/README.md) | The checker for your built game folder: `npx web-portal-check` |
+| [packages/web-portal-check](packages/web-portal-check/README.md) | The npm package behind the checker |
 | [examples/portal-adapter](examples/portal-adapter/README.md) | A tiny multi-portal SDK wrapper in plain JavaScript |
 
 ## How to use it
@@ -43,9 +44,15 @@ If something is out of date or wrong, please open an issue. See [CONTRIBUTING.md
 1. New to all this? Read docs 01, 02, then 06. Then build.
 2. About to submit? Use the [checklist](checklists/release-checklist.md) and run the [checker](tools/release-check/README.md) on your build.
 3. Adding an SDK? Read 04 and 05, and copy the [adapter](examples/portal-adapter/platform.js).
-4. Building with AI agents? Read 08 before you start, not after.
+4. Building with AI agents? Read 08 before you start, not after. Using Claude Code? Copy [skills/web-game-portal](skills/web-game-portal/SKILL.md) into your project's `.claude/skills/` folder.
 
-Quick start for the checker (Node 18 or newer, nothing to install):
+Quick start for the checker (Node 18 or newer):
+
+```
+npx web-portal-check ./dist --portal poki
+```
+
+Or, from a clone of this repo, nothing to install:
 
 ```
 node tools/release-check/check.mjs --dist examples/sample-dist --portal web
@@ -55,15 +62,18 @@ node tools/release-check/check.mjs --dist examples/sample-dist --portal web
 
 | Folder | Purpose |
 |---|---|
-| `docs/` | The numbered guides, in reading order. |
+| `docs/` | The numbered guides, in reading order, and [MAINTAINING.md](docs/MAINTAINING.md) (how to publish the checker). |
 | `checklists/` | The printable release checklist. |
-| `tools/release-check/` | The release checker script and its README. |
+| `packages/web-portal-check/` | The release checker as an npm package (`web-portal-check`), with tests. |
+| `tools/release-check/` | The checker's README, and a small wrapper so the old command still works. |
 | `examples/portal-adapter/` | A small SDK adapter for Poki, CrazyGames, Yandex and GameDistribution, with a runnable demo. |
 | `examples/sample-dist/` | A tiny built game used to try the checker. |
+| `skills/web-game-portal/` | A Claude Code skill: drop it into `.claude/skills/` and Claude knows these portal rules while it builds your game. |
+| `.github/workflows/` | CI: runs the checker's tests on Node 18, 20 and 22. |
 | `.github/ISSUE_TEMPLATE/` | Issue forms: "portal requirement changed" and "share your experience". |
 
 Root files: `README.md`, `CONTRIBUTING.md`, `LICENSE`, `LICENSE-CODE`, `.gitignore`.
 
 ## License
 
-Docs: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code in `tools/` and `examples/`: MIT. Details in [LICENSE](LICENSE).
+Docs: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code in `packages/`, `tools/` and `examples/`: MIT. Details in [LICENSE](LICENSE).

@@ -39,6 +39,7 @@ Thank you for helping! You do not need to be an expert. Many of the best contrib
 ```
 node tools/release-check/check.mjs --dist examples/sample-dist --portal web
 node examples/portal-adapter/demo.mjs
+(cd packages/web-portal-check && node --test)
 ```
 
 - Keep files small and readable. A beginner should be able to follow them.

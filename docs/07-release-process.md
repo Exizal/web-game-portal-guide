@@ -27,7 +27,7 @@ The short copyable version is [checklists/release-checklist.md](../checklists/re
 15. Run the checker:
 
 ```
-node tools/release-check/check.mjs --dist path/to/your/dist --portal poki
+npx web-portal-check path/to/your/dist --portal poki
 ```
 
 Fix every FAIL. Read every WARN.
